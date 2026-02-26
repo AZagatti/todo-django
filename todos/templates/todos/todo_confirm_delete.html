@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Todo{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+
+  <div class="flex items-start gap-4 mb-6">
+    <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-red-100 text-red-500 shrink-0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </span>
+    <div>
+      <h2 class="text-base font-semibold text-teal-900 mb-1">Delete Todo</h2>
+      <p class="text-sm text-gray-500">
+        This will permanently delete
+        <span class="font-medium text-teal-900">"{{ todo.title }}"</span>.
+        This action cannot be undone.
+      </p>
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+      <button type="submit" class="inline-flex items-center gap-1.5 bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        </svg>
+        Yes, Delete
+      </button>
+      <a href="{% url 'todos:list' %}" class="inline-flex items-center bg-gray-100 hover:bg-gray-200 text-gray-600 text-sm font-medium px-4 py-2 rounded-lg transition-colors duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}
